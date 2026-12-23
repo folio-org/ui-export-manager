@@ -115,6 +115,26 @@ describe('ExportEdiJobDetails', () => {
     ));
   });
 
+  it.each([
+    ['Email', { ediEmail: { emailTo: 'orders@vendor.org' } }, 'orders@vendor.org'],
+    ['FTP', { ediFtp: { serverAddress: 'ftp://vendor.org', orderDirectory: '/orders' } }, 'ftp://vendor.org/orders'],
+    ['File download', {}, 'ui-export-manager.exportJob.download'],
+  ])('should display where the export was sent to for transmission method "%s"', (transmissionMethod, config, sentTo) => {
+    useExportJobQuery.mockReturnValue({
+      isLoading: false,
+      exportJob: {
+        ...exportJob,
+        exportTypeSpecificParameters: {
+          vendorEdiOrdersExportConfig: { transmissionMethod, ...config },
+        },
+      },
+    });
+
+    renderExportEdiJobDetails();
+
+    expect(screen.getByText(sentTo)).toBeInTheDocument();
+  });
+
   it('should render with no axe errors when data is fetched', async () => {
     useExportJobQuery.mockReturnValue({ isLoading: false, exportJob });
 
