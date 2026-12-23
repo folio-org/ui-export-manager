@@ -29,11 +29,16 @@ import { useNavigation } from '../../hooks';
 import { useExportJobQuery } from '../../ExportJob/apiQuery';
 import { ExportEdiJobDetailsActionMenu } from '../ExportEdiJobDetailsActionMenu';
 
+const EMAIL = 'Email';
 const FILE_DOWNLOAD = 'File download';
 
 const getSentToValue = (exportConfig, intl) => {
   if (exportConfig?.transmissionMethod === FILE_DOWNLOAD) {
     return intl.formatMessage({ id: 'ui-export-manager.exportJob.download' });
+  }
+
+  if (exportConfig?.transmissionMethod === EMAIL) {
+    return exportConfig.ediEmail?.emailTo;
   }
 
   return `${exportConfig?.ediFtp?.serverAddress}${exportConfig?.ediFtp?.orderDirectory || ''}`;

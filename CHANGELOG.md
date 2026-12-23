@@ -2,6 +2,8 @@
 
 ## 5.1.0 (IN PROGRESS)
 
+* Show the recipient in "Sent to" for order exports sent by email. Refs UIEXPMGR-139.
+
 ## [5.0.0](https://github.com/folio-org/ui-export-manager/tree/v5.0.0) (2026-04-16)
 [Full Changelog](https://github.com/folio-org/ui-export-manager/compare/v4.0.0...v5.0.0)
 
